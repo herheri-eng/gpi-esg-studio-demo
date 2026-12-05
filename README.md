@@ -16,6 +16,7 @@ diagnosis, an industry position, and a 9-page A4 consulting report — inside th
 | `assets/shot-*.webp` | Real screens captured from `studio.html` (overview · positioning · what-if · report · mobile) |
 | `assets/GPI_Studio_v2_sample_report.pdf` | Sample 9-page A4 report |
 | `assets/favicon.svg` | Brand symbol (leaf + ascending line) used as favicon site-wide |
+| `assets/shot-mobile.webp` | The studio on a phone (390pt) |
 | `assets/og.jpg` | Social preview image |
 
 ## The studio in one minute
