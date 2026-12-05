@@ -4962,7 +4962,7 @@ html[data-theme="dark"] .pro-tag{color:#F0D9A8;background:rgba(217,184,121,.14);
     for(var i = 1; i < pages.length; i++){
       pages[i].style.display = "none";
       var sec = pages[i].querySelector(".rp-sec"), h = pages[i].querySelector(".rp-h1");
-      titles.push((sec ? sec.textContent : (h ? h.textContent : "")).trim());
+      titles.push(((h && h.textContent.trim()) || (sec ? sec.textContent : "")).trim());
     }
     var host = document.getElementById("proReportLock");
     if(!host){
@@ -4971,10 +4971,10 @@ html[data-theme="dark"] .pro-tag{color:#F0D9A8;background:rgba(217,184,121,.14);
       host.className = "pro-report-lock";
       root.parentNode.appendChild(host);
     }
-    var list = titles.slice(0, 6).map(function(t, i){
+    var list = titles.slice(0, 8).map(function(t, i){
       return '<li><i>' + String(i + 2).padStart(2, "0") + '</i><span>' + esc(t) + '</span></li>';
     }).join("");
-    if(titles.length > 6) list += '<li class="pro-report-more">' + esc(tr("… 그 외 " + (titles.length - 6) + "쪽", "… and " + (titles.length - 6) + " more")) + '</li>';
+    if(titles.length > 8) list += '<li class="pro-report-more">' + esc(tr("… 그 외 " + (titles.length - 8) + "쪽", "… and " + (titles.length - 8) + " more")) + '</li>';
     var html = lockCard({
       title: tr("2쪽부터 " + pages.length + "쪽까지는 PRO 리포트입니다", "Pages 2–" + pages.length + " are the PRO report"),
       lead: tr("1쪽 요약은 무료로 열람·저장할 수 있습니다. 정식 리포트는 아래 항목까지 포함해 9쪽 A4 PDF로 납품됩니다.",
