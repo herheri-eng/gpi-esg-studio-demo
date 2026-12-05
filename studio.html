@@ -2926,7 +2926,7 @@ function wire(){
 }
 
 function updateSliderLabels(){
-  const map = [["slCut","−"+S.scn.cut+"%"],["slRen",S.scn.ren+"%"],["slAlpha",Number(S.scn.alpha).toFixed(2)],["slPrice",num(S.scn.price,0)+"/t"]];
+  const map = [["slCut","−"+S.scn.cut],["slRen",String(S.scn.ren)],["slAlpha",Number(S.scn.alpha).toFixed(2)],["slPrice",num(S.scn.price,0)]];
   map.forEach(([id,v])=>{
     const el = document.getElementById(id); if(!el) return;
     const head = el.closest(".slider-block").querySelector(".val");
