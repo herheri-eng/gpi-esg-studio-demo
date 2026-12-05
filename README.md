@@ -36,6 +36,20 @@ diagnosis, an industry position, and a 9-page A4 consulting report — inside th
 Benchmarks are revenue-based intensities for 8 industries, each tagged with its source
 (GIR inventory, KEEI energy yearbook, KOSTAT, waste/water statistics, KCGS) and base year.
 
+## Sandbox (free) vs. PRO
+
+| | Free sandbox | PRO · B2B / B2G |
+|---|---|---|
+| GPI score, grade (C–A+), industry quadrant | ✅ | ✅ |
+| Two-slider what-if simulation | ✅ | ✅ |
+| A4 report | Page-1 summary only | Full 9-page PDF |
+| Multi-company CSV comparison | — | Up to 200 companies |
+| K-ESG · GRI · EU CSRD (ESRS) mapping | Readiness teaser | Full item-level map |
+| Licensing | No sign-up, no install | Per company or public programme |
+
+The three PRO items are badged `PRO` in the studio; clicking one opens an upgrade modal with
+① a prefilled enquiry mail and ② a one-off free tailored diagnosis request.
+
 ## Run locally
 
 ```bash

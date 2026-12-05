@@ -4658,5 +4658,507 @@ window.__GPISTUDIO__ = {get state(){return S;}, compute:compute, scenario:scenar
 })();
 
 </script>
+
+<!-- ============================================================
+     PRO PAYWALL — B2B / B2G  (free sandbox vs. PRO report package)
+     ============================================================ -->
+<style id="proPaywallCss">
+.pro-tag{display:inline-flex;align-items:center;margin-left:5px;padding:1px 4px;border-radius:4px;
+  font-size:7.5px;font-weight:800;letter-spacing:.08em;line-height:1.5;
+  color:#8A6A22;background:rgba(212,175,106,.16);border:1px solid rgba(154,123,54,.38);vertical-align:1px}
+html[data-theme="dark"] .pro-tag{color:#F0D9A8;background:rgba(217,184,121,.14);border-color:rgba(217,184,121,.36)}
+
+.pro-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;
+  font-size:9.5px;font-weight:800;letter-spacing:.12em;white-space:nowrap;
+  color:#F3E3BF;background:linear-gradient(135deg,#20342C,#0B1512);
+  border:1px solid rgba(240,217,168,.34);box-shadow:0 1px 0 rgba(255,255,255,.06) inset}
+.pro-badge svg{width:11px;height:11px;opacity:.9}
+
+.pro-hidden{display:none !important}
+
+.pro-lock{border:1px solid var(--border-strong);border-radius:var(--r-lg);padding:22px 22px 20px;
+  background:radial-gradient(120% 130% at 0% 0%,rgba(212,175,106,.13),transparent 58%),var(--surface);
+  box-shadow:var(--shadow-1)}
+.pro-lock h3{margin:0 0 7px;font-size:17.5px;font-weight:740;letter-spacing:-.025em;color:var(--text);line-height:1.32}
+.pro-lock p.lead{margin:0;font-size:12.5px;line-height:1.62;color:var(--muted);letter-spacing:-.005em}
+.pro-lock-feats{list-style:none;margin:15px 0 17px;padding:0;display:grid;gap:9px}
+.pro-lock-feats li{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--text-2);letter-spacing:-.005em}
+.pro-lock-feats li>svg{width:14px;height:14px;flex:0 0 14px;margin-top:3px;color:var(--accent-2)}
+.pro-lock-feats li>span{min-width:0}
+.pro-lock-feats li b{color:var(--text);font-weight:660}
+.pro-lock-feats li em{display:block;font-style:normal;color:var(--faint);font-size:11px;margin-top:2px;line-height:1.5}
+.pro-lock-actions{display:flex;flex-wrap:wrap;gap:9px}
+.pro-lock-actions .btn{height:auto;min-height:36px;padding:9px 15px;font-size:12.5px;font-weight:650;text-decoration:none}
+.pro-step .btn{text-decoration:none}
+.pro-lock-fine{margin:13px 0 0;font-size:10.5px;line-height:1.6;color:var(--faint)}
+.pro-lock-page{max-width:760px;margin:0 auto}
+
+.pro-report-lock{width:210mm;max-width:100%;margin:0 auto 22px;background:var(--surface);
+  border:1px solid var(--border-strong);border-radius:var(--r-lg);padding:26px 26px 24px;box-shadow:var(--shadow-2)}
+.pro-report-pages{list-style:none;margin:14px 0 18px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 14px}
+.pro-report-pages li{display:flex;gap:8px;align-items:baseline;font-size:11.5px;color:var(--text-2);letter-spacing:-.005em}
+.pro-report-pages li i{font-style:normal;font-family:var(--ff-mono);font-size:9.5px;color:var(--gold);flex:0 0 auto}
+.pro-report-pages li.pro-report-more{grid-column:1 / -1;color:var(--faint);font-size:11px}
+
+/* ---------- modal ---------- */
+.pro-modal{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:22px}
+.pro-modal.open{display:flex}
+.pro-modal-veil{position:absolute;inset:0;background:rgba(5,12,9,.5);backdrop-filter:blur(4px) saturate(.9);
+  -webkit-backdrop-filter:blur(4px) saturate(.9);animation:proFade .18s ease both}
+.pro-modal-card{position:relative;width:min(660px,100%);max-height:calc(100vh - 44px);overflow-y:auto;
+  background:var(--surface);border:1px solid var(--border-strong);border-radius:20px;box-shadow:var(--shadow-2);
+  padding:26px 26px 22px;animation:proRise .22s cubic-bezier(.22,1,.36,1) both}
+@keyframes proFade{from{opacity:0}to{opacity:1}}
+@keyframes proRise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.pro-modal-x{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:9px;border:1px solid var(--border);
+  background:var(--surface-2);color:var(--muted);font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.pro-modal-x:hover{color:var(--text);border-color:var(--border-strong)}
+.pro-modal-head{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.pro-modal-kicker{font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.pro-modal h3{margin:0 0 8px;font-size:20px;font-weight:750;letter-spacing:-.03em;color:var(--text);line-height:1.3;padding-right:26px}
+.pro-modal-lead{margin:0 0 16px;font-size:12.5px;line-height:1.65;color:var(--muted)}
+.pro-modal-feats{list-style:none;margin:0 0 17px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 16px}
+.pro-modal-feats li{display:flex;gap:7px;align-items:flex-start;font-size:11.5px;line-height:1.45;color:var(--text-2);letter-spacing:-.005em}
+.pro-modal-feats li>svg{width:12px;height:12px;flex:0 0 12px;margin-top:2px;color:var(--accent-2)}
+.pro-modal-feats li>span{min-width:0}
+.pro-steps{display:grid;gap:10px;margin:0 0 14px}
+.pro-step{border:1px solid var(--border);border-radius:var(--r-md);padding:14px 15px;background:var(--surface-2)}
+.pro-step-h{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--text);letter-spacing:-.015em}
+.pro-step-h span.n{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:6px;
+  font-size:9.5px;font-weight:800;color:#04241A;background:linear-gradient(180deg,var(--accent-2),var(--accent))}
+.pro-step p{margin:6px 0 10px;font-size:11.5px;line-height:1.62;color:var(--muted)}
+.pro-step .btn{min-height:34px;padding:8px 14px;font-size:12px;font-weight:650}
+.pro-step ul{margin:8px 0 0;padding-left:16px;font-size:11px;line-height:1.6;color:var(--faint)}
+.pro-modal-b2g{margin:0 0 12px;padding:11px 13px;border-radius:var(--r-sm);border:1px dashed var(--border-strong);
+  background:var(--surface-2);font-size:11.5px;line-height:1.6;color:var(--text-2)}
+.pro-modal-fine{margin:14px 0 0;font-size:10.5px;line-height:1.6;color:var(--faint)}
+
+@media (max-width: 900px){
+  .pro-lock{padding:18px}
+  .pro-lock h3{font-size:16px}
+  .pro-report-lock{width:100%;padding:20px 18px}
+  .pro-report-pages{grid-template-columns:1fr}
+}
+@media (max-width: 560px){
+  .pro-modal{padding:0;align-items:flex-end}
+  .pro-modal-card{width:100%;max-height:92vh;border-radius:20px 20px 0 0;padding:22px 18px 20px}
+  .pro-modal h3{font-size:17.5px}
+  .pro-modal-feats{grid-template-columns:1fr;gap:5px}
+  .pro-lock-actions .btn{width:100%;justify-content:center}
+  .tabstrip .tab .pro-tag{display:none}
+}
+@media print{
+  .pro-report-lock,.pro-modal,.pro-lock,.pro-tag{display:none !important}
+}
+@media (prefers-reduced-motion: reduce){
+  .pro-modal-veil,.pro-modal-card{animation:none !important}
+}
+</style>
+
+<script id="proPaywallJs">
+(function(){
+  "use strict";
+  var G = window.GPI2 || {};
+  var MAIL = "herheri09@gmail.com";
+
+  function isEN(){ try { return S.lang === "en"; } catch(e){ return false; } }
+  function tr(kr, en){ return isEN() ? en : kr; }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]; }); }
+  function q(s){ return encodeURIComponent(String(s)); }
+
+  var ICON_LOCK  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.6" y="10.4" width="14.8" height="9.6" rx="2.3"/><path d="M8.1 10.4V7.3a3.9 3.9 0 0 1 7.8 0v3.1"/></svg>';
+  var ICON_CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 8.3 6.4 11l6.2-6.4"/></svg>';
+
+  /* ---------- what PRO unlocks ---------- */
+  var PACK = [
+    { t:{kr:"정식 9쪽 A4 컨설팅 리포트", en:"Full 9-page A4 consulting report"},
+      d:{kr:"표지·진단요약·산출근거·벤치마킹·포지셔닝·로드맵·방법론 · PDF 저장", en:"Cover · summary · basis · benchmarking · positioning · roadmap · methodology · PDF"} },
+    { t:{kr:"다기업 일괄 진단 — 최대 200개사", en:"Multi-company batch — up to 200"},
+      d:{kr:"CSV 업로드·3D 동시 비교·업종 내 순위·결과 CSV", en:"CSV upload · 3D comparison · industry ranking · result CSV"} },
+    { t:{kr:"K-ESG · GRI · EU CSRD(ESRS) 전체 매핑표", en:"K-ESG · GRI · EU CSRD (ESRS) full mapping"},
+      d:{kr:"항목별 충족 판정과 실무 권고 문구", en:"Item-level status and recommended actions"} },
+    { t:{kr:"맞춤 보고서 · 화이트라벨", en:"Tailored report · white label"},
+      d:{kr:"사내 보고 양식·로고·브랜드로 납품", en:"Delivered in your own template, logo and brand"} },
+    { t:{kr:"공공 데이터 연동", en:"Public data connectors"},
+      d:{kr:"DART · NGMS · KOSIS/ECOS 자동 채우기", en:"DART · NGMS · KOSIS/ECOS auto-fill"} }
+  ];
+
+  var FEATURE = {
+    pdf: {
+      kr:["정식 9쪽 A4 리포트는 PRO에서 열립니다","2쪽부터 9쪽까지 — 산출근거·벤치마킹·포지셔닝·개선 로드맵·공시 매핑과 방법론이 담긴 정식 리포트입니다. 무료 샌드박스에서는 1쪽 요약까지만 열립니다."],
+      en:["The full 9-page A4 report opens with PRO","Pages 2–9 cover the calculation basis, benchmarking, positioning, improvement roadmap, disclosure mapping and methodology. The free sandbox shows the page-1 summary only."]
+    },
+    portfolio: {
+      kr:["다기업 일괄 비교는 PRO에서 열립니다","최대 200개사 CSV를 한 번에 진단하고 3D 매트릭스에서 동시에 비교합니다. 업종 내 순위표와 결과 CSV까지 제공합니다."],
+      en:["Multi-company comparison opens with PRO","Diagnose up to 200 companies from one CSV and compare them on a single 3D matrix, with industry rankings and a result CSV."]
+    },
+    disclosure: {
+      kr:["공시 항목 전체 매핑표는 PRO에서 열립니다","K-ESG·GRI·EU CSRD(ESRS) 항목별 충족 판정과 실무 권고를 표로 제공합니다. A4 리포트 8쪽에 전체 매핑이 수록됩니다."],
+      en:["The full disclosure mapping opens with PRO","Item-level K-ESG · GRI · EU CSRD (ESRS) status with recommended actions, included in full on page 8 of the A4 report."]
+    },
+    report: {
+      kr:["정식 9쪽 A4 리포트는 PRO에서 열립니다","지금 화면의 진단 결과로 2쪽부터 9쪽까지 정식 리포트를 제작합니다. 무료 샌드박스에서는 1쪽 요약까지만 열립니다."],
+      en:["The full 9-page A4 report opens with PRO","Pages 2–9 are generated from the diagnosis on screen. The free sandbox shows the page-1 summary only."]
+    }
+  };
+
+  function mailInquiry(){
+    var subject = tr("GPI Studio PRO 도입 문의 (기업·공공 B2B/B2G)", "GPI Studio PRO enquiry (B2B / B2G)");
+    var body = tr(
+      "안녕하세요. EcoPrice Labs GPI Studio PRO 도입을 문의드립니다.\n\n" +
+      "- 기관·기업명 :\n" +
+      "- 담당자 / 연락처 :\n" +
+      "- 구분 : (기업 / 공공기관·지자체 지원사업)\n" +
+      "- 대상 기업 수 :\n" +
+      "- 필요 기능 : 정식 9쪽 PDF 리포트 / 다기업 일괄 비교 / 공시 매핑\n" +
+      "- 희망 일정 :\n\n" +
+      "회신 부탁드립니다. 감사합니다.",
+      "Hello, I would like to ask about GPI Studio PRO by EcoPrice Labs.\n\n" +
+      "- Organisation :\n- Contact :\n- Type : (Company / Public agency · local government programme)\n" +
+      "- Number of companies :\n- Needed : full 9-page PDF report / multi-company batch / disclosure mapping\n" +
+      "- Timeline :\n\nThank you."
+    );
+    return "mailto:" + MAIL + "?subject=" + q(subject) + "&body=" + q(body);
+  }
+
+  function mailTrial(){
+    var subject = tr("GPI Studio 무료 1회 맞춤 진단 신청", "GPI Studio free one-off tailored diagnosis");
+    var body = tr(
+      "안녕하세요. GPI Studio 무료 1회 맞춤 진단을 신청합니다.\n" +
+      "아래 값으로 정식 9쪽 리포트를 1회 무료로 제작해 주세요.\n\n" +
+      "- 기업명 :\n" +
+      "- 업종 :\n" +
+      "- 연매출 (억원) :\n" +
+      "- Scope 1 (t CO2e) :\n" +
+      "- Scope 2 (t CO2e) :\n" +
+      "- 에너지 사용 (toe) :\n" +
+      "- 용수 (㎥) :\n" +
+      "- 폐기물 (t) / 재활용 (t) :\n" +
+      "- ESG 등급 (선택) :\n" +
+      "- 담당자 / 연락처 :\n\n" +
+      "감사합니다.",
+      "Hello, I would like to claim the free one-off tailored diagnosis.\nPlease build one full 9-page report from the values below.\n\n" +
+      "- Company :\n- Industry :\n- Revenue (KRW 100M) :\n- Scope 1 (t CO2e) :\n- Scope 2 (t CO2e) :\n" +
+      "- Energy (toe) :\n- Water (m3) :\n- Waste (t) / recycled (t) :\n- ESG grade (optional) :\n- Contact :\n\nThank you."
+    );
+    return "mailto:" + MAIL + "?subject=" + q(subject) + "&body=" + q(body);
+  }
+
+  /* ---------- reusable lock card ---------- */
+  function lockCard(opts){
+    opts = opts || {};
+    var feats = PACK.map(function(p){
+      return '<li>' + ICON_CHECK + '<span><b>' + esc(tr(p.t.kr, p.t.en)) + '</b><em>' + esc(tr(p.d.kr, p.d.en)) + '</em></span></li>';
+    }).join("");
+    return '' +
+      '<div class="pro-modal-head" style="margin-bottom:11px"><span class="pro-badge">' + ICON_LOCK + 'PRO</span>' +
+        '<span class="pro-modal-kicker">' + esc(tr("유료 리포트 패키지 · B2B / B2G", "paid report package · B2B / B2G")) + '</span></div>' +
+      '<h3>' + esc(opts.title || "") + '</h3>' +
+      '<p class="lead">' + esc(opts.lead || "") + '</p>' +
+      (opts.teaser ? '<p class="lead" style="margin-top:9px;color:var(--text-2)">' + esc(opts.teaser) + '</p>' : '') +
+      (opts.list ? opts.list : '<ul class="pro-lock-feats">' + feats + '</ul>') +
+      '<div class="pro-lock-actions">' +
+        '<a class="btn btn-primary" href="' + esc(mailInquiry()) + '">' + esc(tr("도입 문의 메일", "Enquire by email")) + '</a>' +
+        '<a class="btn" href="' + esc(mailTrial()) + '">' + esc(tr("무료 1회 맞춤 진단", "Free one-off diagnosis")) + '</a>' +
+        '<button type="button" class="btn btn-ghost" data-pro-detail="1">' + esc(tr("도입 안내 보기", "See how it works")) + '</button>' +
+      '</div>' +
+      '<p class="pro-lock-fine">' + esc(tr(
+        "기업·공공기관·지자체 지원사업(B2B/B2G) 단위로 도입합니다. 샌드박스는 단일 기업 진단·등급·업종 내 위치·시뮬레이션·1쪽 요약까지 무료입니다.",
+        "Licensed per company or public programme (B2B/B2G). The sandbox stays free for a single company: score, grade, position, simulation and the page-1 summary.")) + '</p>';
+  }
+
+  /* ---------- modal ---------- */
+  var lastFocus = null, modalEl = null, currentFeature = "pdf";
+
+  function buildModal(){
+    if(modalEl) return modalEl;
+    modalEl = document.createElement("div");
+    modalEl.className = "pro-modal";
+    modalEl.id = "proModal";
+    modalEl.setAttribute("role", "dialog");
+    modalEl.setAttribute("aria-modal", "true");
+    modalEl.setAttribute("aria-labelledby", "proModalTitle");
+    modalEl.innerHTML =
+      '<div class="pro-modal-veil" data-pro-close></div>' +
+      '<div class="pro-modal-card">' +
+        '<button type="button" class="pro-modal-x" data-pro-close aria-label="' + esc(tr("닫기","Close")) + '">✕</button>' +
+        '<div class="pro-modal-head"><span class="pro-badge">' + ICON_LOCK + 'PRO</span>' +
+          '<span class="pro-modal-kicker">' + esc(tr("B2B · B2G 도입", "B2B · B2G")) + '</span></div>' +
+        '<h3 id="proModalTitle"></h3>' +
+        '<p class="pro-modal-lead" id="proModalLead"></p>' +
+        '<ul class="pro-modal-feats" id="proModalFeats"></ul>' +
+        '<div class="pro-steps">' +
+          '<div class="pro-step">' +
+            '<div class="pro-step-h"><span class="n">1</span><span id="proStep1Title"></span></div>' +
+            '<p id="proStep1Desc"></p>' +
+            '<a class="btn btn-primary" id="proMailInquiry" href="' + esc(mailInquiry()) + '"></a>' +
+          '</div>' +
+          '<div class="pro-step">' +
+            '<div class="pro-step-h"><span class="n">2</span><span id="proStep2Title"></span></div>' +
+            '<p id="proStep2Desc"></p>' +
+            '<a class="btn" id="proMailTrial" href="' + esc(mailTrial()) + '"></a>' +
+          '</div>' +
+        '</div>' +
+        '<div class="pro-modal-b2g" id="proB2G"></div>' +
+        '<p class="pro-modal-fine" id="proFine"></p>' +
+      '</div>';
+    document.body.appendChild(modalEl);
+    modalEl.addEventListener("click", function(e){ if(e.target.hasAttribute("data-pro-close")) closeModal(); });
+    return modalEl;
+  }
+
+  function openModal(feature){
+    currentFeature = (feature && FEATURE[feature]) ? feature : "pdf";
+    var m = buildModal();
+    var f = FEATURE[currentFeature][isEN() ? "en" : "kr"];
+    m.querySelector("#proModalTitle").textContent = f[0];
+    m.querySelector("#proModalLead").textContent = f[1];
+    m.querySelector("#proModalFeats").innerHTML = PACK.map(function(p){
+      return '<li>' + ICON_CHECK + '<span>' + esc(tr(p.t.kr, p.t.en)) + '</span></li>';
+    }).join("");
+
+    m.querySelector("#proMailInquiry").setAttribute("href", mailInquiry());
+    m.querySelector("#proMailTrial").setAttribute("href", mailTrial());
+    m.querySelector("#proStep1Title").textContent = tr("정식 진단 리포트 도입 문의", "Enquire about the full report");
+    m.querySelector("#proStep1Btn").textContent = tr("도입 문의 메일 보내기", "Email the enquiry");
+    m.querySelector("#proStep2Title").textContent = tr("무료 1회 맞춤 진단", "One free tailored diagnosis");
+    m.querySelector("#proStep2Btn").textContent = tr("무료 진단 신청 메일", "Request the free diagnosis");
+    var kick = m.querySelector(".pro-modal-kicker");
+    if(kick) kick.textContent = tr("B2B · B2G 도입", "B2B · B2G licence");
+
+    m.querySelector("#proStep1Desc").textContent = tr(
+      "1개 기업 기준 정식 9쪽 리포트를 도입·납품합니다. 이 화면의 입력값을 그대로 쓰거나, 사내 데이터(전기·용수·폐기물)를 주시면 맞춰 제작합니다.",
+      "We license and deliver the 9-page report per company — from the values on this screen, or from your own data.");
+    m.querySelector("#proStep2Desc").textContent = tr(
+      "지금 입력한 값으로 9쪽 리포트 1부를 무료로 제작해 드립니다. 아래 항목을 채워 보내주시면 영업일 3일 안에 회신합니다.",
+      "One full 9-page report, free, from your current figures. Fill in the fields below and we reply within three business days.");
+    m.querySelector("#proB2G").textContent = tr(
+      "지자체·공공기관 지원사업(B2G)은 참여기업 일괄 진단·성과 리포트·사업 결과보고 형태로도 제안드립니다. 담당자 메일로 사업 개요를 주시면 맞춤안을 회신합니다.",
+      "For public agencies and local-government programmes (B2G) we also propose batch diagnosis across participating companies, performance reporting and programme results decks.");
+    m.querySelector("#proFine").textContent = tr(
+      "진단은 공개 통계와 K-ESG·GRI·ESRS 공개 기준을 바탕으로 한 참고용 모델이며, 인증 심사·법적 판단을 대체하지 않습니다. 문의 응대 목적 외에는 자료를 사용하지 않습니다.",
+      "Diagnosis is a reference model built on public statistics and public K-ESG / GRI / ESRS frameworks; it is not an audit or legal opinion. Your data is used only to answer your enquiry.");
+
+    lastFocus = document.activeElement;
+    m.classList.add("open");
+    document.documentElement.style.overflow = "hidden";
+    var first = m.querySelector("#proMailInquiry");
+    if(first) setTimeout(function(){ try{ first.focus({preventScroll:true}); }catch(e){} }, 40);
+  }
+
+  function closeModal(){
+    if(!modalEl) return;
+    modalEl.classList.remove("open");
+    document.documentElement.style.overflow = "";
+    if(lastFocus && lastFocus.focus){ try{ lastFocus.focus({preventScroll:true}); }catch(e){} }
+  }
+
+  /* ---------- gates ---------- */
+  function gateReport(){
+    var root = document.getElementById("reportRoot"); if(!root) return;
+    var pages = root.querySelectorAll(".report-page");
+    if(!pages.length) return;
+    var titles = [];
+    for(var i = 1; i < pages.length; i++){
+      pages[i].style.display = "none";
+      var sec = pages[i].querySelector(".rp-sec"), h = pages[i].querySelector(".rp-h1");
+      titles.push((sec ? sec.textContent : (h ? h.textContent : "")).trim());
+    }
+    var host = document.getElementById("proReportLock");
+    if(!host){
+      host = document.createElement("div");
+      host.id = "proReportLock";
+      host.className = "pro-report-lock";
+      root.parentNode.appendChild(host);
+    }
+    var list = titles.slice(0, 6).map(function(t, i){
+      return '<li><i>' + String(i + 2).padStart(2, "0") + '</i><span>' + esc(t) + '</span></li>';
+    }).join("");
+    if(titles.length > 6) list += '<li class="pro-report-more">' + esc(tr("… 그 외 " + (titles.length - 6) + "쪽", "… and " + (titles.length - 6) + " more")) + '</li>';
+    var html = lockCard({
+      title: tr("2쪽부터 " + pages.length + "쪽까지는 PRO 리포트입니다", "Pages 2–" + pages.length + " are the PRO report"),
+      lead: tr("1쪽 요약은 무료로 열람·저장할 수 있습니다. 정식 리포트는 아래 항목까지 포함해 9쪽 A4 PDF로 납품됩니다.",
+               "Page 1 is free to view and save. The full report is delivered as a 9-page A4 PDF including:"),
+      list: '<ul class="pro-report-pages">' + list + '</ul>'
+    });
+    if(host.__html !== html){ host.innerHTML = html; host.__html = html; }
+
+    var toolbar = document.querySelector("#pane-report .report-toolbar");
+    if(toolbar && !document.getElementById("proReportChip")){
+      var chip = document.createElement("span");
+      chip.id = "proReportChip";
+      chip.className = "chip";
+      chip.style.cssText = "font-size:10px;letter-spacing:.04em";
+      chip.textContent = "1 / " + pages.length + " · PRO";
+      var sp = toolbar.querySelector(".sp");
+      if(sp && sp.nextSibling) toolbar.insertBefore(chip, sp.nextSibling); else toolbar.appendChild(chip);
+    }
+  }
+
+  function gatePortfolio(){
+    var pane = document.getElementById("pane-portfolio"); if(!pane) return;
+    if(!document.getElementById("proPortfolioLock")){
+      var host = document.createElement("div");
+      host.id = "proPortfolioLock";
+      host.className = "pro-lock pro-lock-page";
+      pane.insertBefore(host, pane.firstChild);
+      Array.prototype.forEach.call(pane.children, function(el){
+        if(el.id !== "proPortfolioLock") el.classList.add("pro-hidden");
+      });
+    }
+    var host = document.getElementById("proPortfolioLock");
+    var html = lockCard({
+      title: tr("다기업 일괄 진단 — 최대 200개사", "Multi-company batch — up to 200"),
+      lead: tr("CSV 한 장으로 협력사·경쟁사·참여기업을 한 번에 진단합니다. 이 탭은 PRO 리포트 패키지에서 열립니다.",
+               "Diagnose suppliers, peers and programme participants from one CSV. This tab opens with the PRO report package."),
+      teaser: tr("무료 샌드박스에서는 단일 기업 진단(점수·등급·업종 내 사분면)과 1쪽 요약까지 확인할 수 있습니다.",
+                 "The free sandbox covers a single company: score, grade, industry quadrant and the page-1 summary.")
+    });
+    if(host.__html !== html){ host.innerHTML = html; host.__html = html; }
+  }
+
+  function gateDisclosure(){
+    var body = document.getElementById("dcBody"); if(!body) return;
+    var sum = document.getElementById("dcSummary");
+    var tabs = document.getElementById("dcTabs");
+    if(sum) sum.classList.add("pro-hidden");
+    if(tabs) tabs.classList.add("pro-hidden");
+    body.classList.add("pro-hidden");
+
+    var host = document.getElementById("proDiscLock");
+    if(!host){
+      host = document.createElement("div");
+      host.id = "proDiscLock";
+      host.className = "pro-lock";
+      body.parentNode.insertBefore(host, sum || body);
+      var card = body.closest(".card");
+      var head = card && card.querySelector(".card-head");
+      if(head && !head.querySelector(".pro-badge")){
+        var badge = document.createElement("span");
+        badge.className = "pro-badge";
+        badge.innerHTML = ICON_LOCK + "PRO";
+        head.appendChild(badge);
+      }
+    }
+    var teaser = "";
+    try{
+      var d = window.__disc || (G.disclosureResult ? G.disclosureResult() : null);
+      if(d){
+        var all = [];
+        Object.keys(d).forEach(function(k){ all = all.concat(d[k] || []); });
+        if(all.length){
+          var ok = all.filter(function(x){ return x.st === "ok"; }).length;
+          var part = all.filter(function(x){ return x.st === "part"; }).length;
+          teaser = tr("현재 입력값 기준 " + all.length + "개 항목 중 " + ok + "개 충족 · " + part + "개 부분충족",
+                      "With the current figures: " + ok + " met and " + part + " partial of " + all.length + " items");
+        }
+      }
+    }catch(e){}
+    var html = lockCard({
+      title: tr("K-ESG · GRI · EU CSRD 전체 매핑표", "K-ESG · GRI · EU CSRD full mapping"),
+      lead: tr("항목별 충족 판정과 실무 권고 문구를 표로 제공합니다. A4 리포트 8쪽에 전체 매핑이 실립니다.",
+               "Item-level status with recommended actions, included in full on page 8 of the A4 report."),
+      teaser: teaser
+    });
+    if(host.__html !== html){ host.innerHTML = html; host.__html = html; }
+  }
+
+  function tagTabs(){
+    ["portfolio", "trend", "report"].forEach(function(name){
+      var tab = document.querySelector('.tab[data-tab="' + name + '"]');
+      if(tab && !tab.querySelector(".pro-tag")){
+        var s = document.createElement("span");
+        s.className = "pro-tag";
+        s.textContent = "PRO";
+        tab.appendChild(s);
+      }
+    });
+  }
+
+  function applyLocks(){
+    try { tagTabs(); } catch(e){}
+    try { gateReport(); } catch(e){}
+    try { gatePortfolio(); } catch(e){}
+    try { gateDisclosure(); } catch(e){}
+  }
+  window.__proApplyLocks = applyLocks;
+
+  /* re-apply after every render (report pages are rebuilt on each input change) */
+  if(typeof window.renderAll === "function"){
+    var _renderAll = window.renderAll;
+    window.renderAll = function(){
+      var out;
+      try { out = _renderAll.apply(this, arguments); } finally { applyLocks(); }
+      return out;
+    };
+  }
+  var reportHost = document.getElementById("reportRoot");
+  if(reportHost && window.MutationObserver){
+    var queued = false;
+    new MutationObserver(function(){
+      if(queued) return;
+      queued = true;
+      setTimeout(function(){ queued = false; try{ gateReport(); }catch(e){} }, 30);
+    }).observe(reportHost, { childList: true });
+  }
+
+  /* ---------- intercepts ---------- */
+  var GATED_CLICKS = {
+    printBtn: "pdf", printBtn2: "pdf", exportHtmlBtn: "pdf",
+    pfSample: "portfolio", pfDemo: "portfolio", pfExport: "portfolio",
+    pfPasteBtn: "portfolio", pfDrop: "portfolio", pfFile: "portfolio"
+  };
+
+  document.addEventListener("click", function(e){
+    if(e.target.closest && e.target.closest("[data-pro-detail]")){
+      e.preventDefault(); e.stopPropagation();
+      openModal("pdf");
+      return;
+    }
+    var el = e.target.closest ? e.target.closest("[id]") : null;
+    var id = el && el.id;
+    if(id && GATED_CLICKS[id] && !e.target.closest(".pro-modal")){
+      e.preventDefault(); e.stopPropagation();
+      if(e.stopImmediatePropagation) e.stopImmediatePropagation();
+      openModal(GATED_CLICKS[id]);
+    }
+  }, true);
+
+  document.addEventListener("change", function(e){
+    if(e.target && e.target.id === "pfFile"){
+      e.stopPropagation(); e.preventDefault();
+      e.target.value = "";
+      openModal("portfolio");
+    }
+  }, true);
+
+  document.addEventListener("drop", function(e){
+    if(e.target && e.target.closest && e.target.closest("#pfDrop")){
+      e.preventDefault(); e.stopPropagation();
+      openModal("portfolio");
+    }
+  }, true);
+  document.addEventListener("dragover", function(e){
+    if(e.target && e.target.closest && e.target.closest("#pfDrop")){ e.preventDefault(); e.stopPropagation(); }
+  }, true);
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape") closeModal();
+  });
+
+  /* keep lock copy in the current language */
+  var lb = document.getElementById("langBtn");
+  if(lb) lb.addEventListener("click", function(){ setTimeout(applyLocks, 140); });
+
+  function start(){
+    applyLocks();
+    setTimeout(applyLocks, 120);
+    setTimeout(applyLocks, 600);
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(start, 30); });
+  else start();
+  window.addEventListener("load", function(){ setTimeout(applyLocks, 120); });
+})();
+</script>
 </body>
 </html>

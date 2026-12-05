@@ -471,6 +471,9 @@ input[type=range]::-moz-range-thumb{width:18px; height:18px; border-radius:50%; 
 .plan li svg{color:var(--em); flex:0 0 auto}
 .plan .btn{width:100%; margin-top:auto}
 .plan-foot{margin-top:14px; font-size:.75rem; color:var(--faint); letter-spacing:-.008em; text-align:center}
+.plans-note{margin:20px auto 0; max-width:760px; text-align:center; font-size:.8125rem; line-height:1.65; color:var(--faint); letter-spacing:-.008em}
+.plan.pro{border-color:#EBDCB8}
+.plan-badge.pro{color:#8A6A22; background:#FDF6E7; border-color:#EFDFB8}
 
 /* ---------- final cta ---------- */
 .final{padding:0 0 clamp(72px,8vw,110px)}
@@ -828,8 +831,8 @@ html.js .rv.d4{transition-delay:.24s}
         <span class="ghost" aria-hidden="true">03</span>
         <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 3.5h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5A1.5 1.5 0 0 1 7.5 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 13h5M9.5 16.5h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
         <span class="num">STEP 03</span>
-        <h3 data-en="Save the report">보고서 바로 저장하기</h3>
-        <p data-en="9 A4 pages, ready to hand in.">A4 9쪽, 그대로 제출.</p>
+        <h3 data-en="Save it, or go full report">요약은 저장, 정식은 PRO</h3>
+        <p data-en="Page-1 summary free · 9-page PDF with PRO">1쪽 요약 무료 · 9쪽 PDF는 PRO</p>
       </article>
     </div>
   </div>
@@ -867,7 +870,7 @@ html.js .rv.d4{transition-delay:.24s}
         </button>
         <button class="tab" role="tab" aria-selected="false" aria-controls="shots" data-shot="report" id="tab-report">
           <span class="t"><span class="n">04</span> <span data-en="Report">보고서</span></span>
-          <span class="d" data-en="9 A4 pages, straight to PDF">A4 9쪽, PDF로 바로</span>
+          <span class="d" data-en="Page 1 free · 9 pages with PRO">1쪽 요약 무료 · 9쪽은 PRO</span>
         </button>
         <a class="tabs-link" href="./studio.html" target="_blank" rel="noopener">
           <span data-en="Try it yourself">직접 만져보기</span>
@@ -923,8 +926,8 @@ html.js .rv.d4{transition-delay:.24s}
         <div class="ccard-head"><span class="tag">EcoPrice Labs</span><h3 data-en="GPI Studio">GPI Studio</h3></div>
         <div class="crow"><span class="ci"><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M3.6 8.3 6.4 11l6-6.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-en="Type in a few numbers">숫자 몇 개 입력</span><span class="cv" data-en="30 sec">30초</span></div>
         <div class="crow"><span class="ci"><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M3.6 8.3 6.4 11l6-6.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-en="Score and ranking on screen">점수·순위 바로 확인</span><span class="cv" data-en="10 sec">10초</span></div>
-        <div class="crow"><span class="ci"><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M3.6 8.3 6.4 11l6-6.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-en="9-page PDF, saved on the spot">9쪽 PDF 바로 저장</span><span class="cv" data-en="1 click">1번</span></div>
-        <p class="cnote" data-en="* Free diagnosis. No sign-up, no install.">* 진단은 무료입니다. 가입도 설치도 없습니다.</p>
+        <div class="crow"><span class="ci"><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M3.6 8.3 6.4 11l6-6.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-en="9-page PDF with PRO">9쪽 PDF는 PRO에서</span><span class="cv" data-en="PRO">PRO</span></div>
+        <p class="cnote" data-en="* Diagnosis is free. The 9-page report, full disclosure mapping and multi-company comparison come with PRO (company · public programme).">* 진단은 무료입니다. 정식 9쪽 리포트·공시 전체 매핑·다기업 비교는 PRO(기업·공공) 도입 후 제공됩니다.</p>
       </div>
     </div>
 
@@ -941,8 +944,8 @@ html.js .rv.d4{transition-delay:.24s}
       </div>
       <div class="vcard rv d2">
         <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7" height="9" rx="1.6" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="3.5" width="7" height="5.5" rx="1.6" stroke="currentColor" stroke-width="1.7"/><rect x="3.5" y="15.5" width="7" height="5" rx="1.6" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="12" width="7" height="8.5" rx="1.6" stroke="currentColor" stroke-width="1.7"/></svg></div>
-        <h4 data-en="The report is done">보고서는 그대로 저장</h4>
-        <p data-en="A4 9 pages, one click">A4 9쪽 PDF, 한 번에</p>
+        <h4 data-en="Summary now, full report with PRO">요약은 바로, 정식은 PRO</h4>
+        <p data-en="Page-1 summary free · 9-page PDF with PRO">1쪽 요약 무료 · 9쪽 PDF는 PRO</p>
       </div>
     </div>
   </div>
@@ -958,7 +961,7 @@ html.js .rv.d4{transition-delay:.24s}
     <div class="faq-list rv">
       <details class="faq-item">
         <summary><span data-en="Is it free?">무료인가요?</span><span class="pm" aria-hidden="true"></span></summary>
-        <p data-en="Yes. Diagnosis and PDF export are free in the Sandbox demo. No sign-up, no install.">네. 샌드박스 데모에서는 진단과 PDF 저장까지 무료입니다. 가입도 설치도 필요 없습니다.</p>
+        <p data-en="Yes. The sandbox is free for a single company — score, grade, industry position, two-slider simulation and the page-1 summary. The full 9-page report, the complete disclosure mapping and multi-company comparison open with PRO (company · public programme). No sign-up, no install.">네. 샌드박스에서는 단일 기업 진단 점수·등급·업종 내 위치, 2개 슬라이더 시뮬레이션과 1쪽 요약까지 무료입니다. 정식 9쪽 리포트·공시 전체 매핑·다기업 비교는 PRO(기업·공공 도입)에서 열립니다. 가입도 설치도 필요 없습니다.</p>
       </details>
       <details class="faq-item">
         <summary><span data-en="Does my data go to a server?">데이터가 서버로 올라가나요?</span><span class="pm" aria-hidden="true"></span></summary>
@@ -982,41 +985,44 @@ html.js .rv.d4{transition-delay:.24s}
     <div class="section-head rv">
       <span class="eyebrow" data-en="Get started">도입</span>
       <h2 class="h2" data-en="Start in the next 10 seconds.">지금 바로 시작하세요.</h2>
-      <p class="lead" data-en="Try it yourself first. Talk to us when you want it on your own data.">먼저 직접 써 보세요. 우리 데이터로 돌리고 싶을 때 연락 주시면 됩니다.</p>
+      <p class="lead" data-en="Try the free diagnosis first. The full report is a company or public-programme license.">먼저 무료 진단으로 확인하세요. 정식 리포트는 기업·공공 도입으로 열립니다.</p>
     </div>
     <div class="plans-grid">
       <div class="plan free rv">
         <div class="plan-top"><span class="plan-name">Sandbox</span><span class="plan-badge" data-en="FREE">무료</span></div>
         <div class="plan-price" data-en="Free">무료</div>
-        <p class="plan-desc" data-en="The full studio, running in your browser. Nothing to install.">스튜디오 전체 기능을 브라우저에서 그대로. 설치 없이 바로.</p>
+        <p class="plan-desc" data-en="Single-company diagnosis. Score, grade, industry position, two sliders, and the page-1 summary.">단일 기업 진단 체험. 점수·등급·업종 내 위치, 슬라이더 2개, 1쪽 요약까지.</p>
         <ul>
-          <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3.4 8.2 6.2 11l6.2-6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Every screen, every tab">모든 화면·모든 탭</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3.4 8.2 6.2 11l6.2-6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="9-page A4 PDF export">A4 9쪽 PDF 저장</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3.4 8.2 6.2 11l6.2-6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Score, grade and industry quadrant">단일 기업 점수·등급·업종 내 사분면</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3.4 8.2 6.2 11l6.2-6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Two-slider what-if simulation">2개 슬라이더 시뮬레이션</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3.4 8.2 6.2 11l6.2-6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Page-1 summary preview">1쪽 요약 미리보기</span></li>
           <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3.4 8.2 6.2 11l6.2-6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Data stays in your browser">데이터는 브라우저에만</span></li>
         </ul>
         <a class="btn btn-primary" href="./studio.html" target="_blank" rel="noopener">
-          <span data-en="Open live demo">무료로 열기</span>
+          <span data-en="Open free diagnosis">무료 진단 열기</span>
           <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9m-3.6-3.6L12.5 8l-3.6 3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
         <p class="plan-foot" data-en="No card, no account.">카드도, 계정도 필요 없습니다.</p>
       </div>
 
-      <div class="plan rv d1">
-        <div class="plan-top"><span class="plan-name">Consulting · API</span><span class="plan-badge" data-en="CONTACT">도입 문의</span></div>
+      <div class="plan pro rv d1">
+        <div class="plan-top"><span class="plan-name">PRO · B2B / B2G</span><span class="plan-badge pro" data-en="CONTACT">도입 문의</span></div>
         <div class="plan-price" data-en="Let's talk">도입 문의</div>
-        <p class="plan-desc" data-en="Connect your own data and industry benchmarks.">우리 회사 데이터를 붙이고, 업종 기준을 맞춥니다.</p>
+        <p class="plan-desc" data-en="Full 9-page PDF, complete disclosure mapping, multi-company comparison — licensed for a company or a public programme.">정식 9쪽 PDF·공시 전체 매핑·다기업 비교 — 기업·공공기관 맞춤 도입.</p>
         <ul>
-          <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3.4 8.2 6.2 11l6.2-6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="DART · NGMS · KOSIS API bridge">공공 데이터 API 연동</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3.4 8.2 6.2 11l6.2-6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Portfolio run for up to 200 companies">최대 200개사 일괄 진단</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3.4 8.2 6.2 11l6.2-6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Report layout tuned for your board">내부 보고용 보고서 맞춤</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3.4 8.2 6.2 11l6.2-6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Full 9-page A4 PDF report">정식 9쪽 A4 PDF 리포트</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3.4 8.2 6.2 11l6.2-6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Multi-company batch up to 200">다기업 최대 200개사 일괄 비교</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3.4 8.2 6.2 11l6.2-6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="K-ESG · GRI · EU CSRD full mapping">K-ESG · GRI · EU CSRD 전체 매핑</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3.4 8.2 6.2 11l6.2-6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Tailored to a company or a public / local-government programme">기업 · 공공·지자체 지원사업 맞춤</span></li>
         </ul>
-        <a class="btn btn-ghost" href="mailto:herheri09@gmail.com?subject=GPI%20Studio%20%EB%8F%84%EC%9E%85%20%EB%AC%B8%EC%9D%98">
+        <a class="btn btn-ghost" href="mailto:herheri09@gmail.com?subject=GPI%20Studio%20PRO%20%EB%8F%84%EC%9E%85%20%EB%AC%B8%EC%9D%98%20(%EA%B8%B0%EC%97%85%C2%B7%EA%B3%B5%EA%B3%B5%20B2B%2FB2G)">
           <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.8" stroke="currentColor" stroke-width="1.5"/><path d="m2.6 4.6 5.4 4 5.4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span data-en="Email us">메일로 문의</span>
+          <span data-en="Email us">도입 문의 메일</span>
         </a>
-        <p class="plan-foot" data-en="Scope and schedule are confirmed after a short call.">도입 범위와 일정은 상담 후 안내드립니다.</p>
+        <p class="plan-foot" data-en="Scope and schedule are confirmed after a short call. A free one-off tailored diagnosis is available.">도입 범위·일정은 협의 후 안내드립니다. 무료 1회 맞춤 진단도 함께 신청할 수 있습니다.</p>
       </div>
     </div>
+    <p class="plans-note" data-en="Free sandbox: single company, up to the page-1 summary. PRO: full 9-page report, disclosure mapping and multi-company comparison, licensed for companies and public agencies (B2B / B2G).">무료 샌드박스는 단일 기업·1쪽 요약까지입니다. PRO는 정식 9쪽 리포트·공시 매핑·다기업 비교를 기업·공공기관(B2B/B2G) 단위로 도입합니다.</p>
   </div>
 </section>
 
