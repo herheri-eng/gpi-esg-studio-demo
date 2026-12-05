@@ -1600,6 +1600,24 @@ const QUADRANTS = {
 
 /* ---------------- Presets ---------------- */
 const PRESETS = [
+  {id:"samsung-real",name:"삼성전자 (2024 실공시)",label:{kr:"삼성전자 (2024 실공시)",en:"Samsung Elec. (2024)"},sub:{kr:"전기전자 · 2024 지속가능경영보고서",en:"Electronics · 2024 SR"},
+   industry:"ele",
+   data:{name:"삼성전자 (2024 실공시)",revenue:3008709,scope1:4725000,scope2:10164000,energy:3500000,waste:1200000,recycled:1140000,water:165000000,air:0,
+         recovery:95,hazmat:120},
+   base:108.5,alpha:0.4,provider:"kcgs",grade:"A",
+   peers:[{name:{kr:"글로벌 경쟁사 T",en:"Peer T"},epi:76,esg:84},{name:{kr:"글로벌 경쟁사 I",en:"Peer I"},epi:82,esg:86},{name:{kr:"업종 선도기업",en:"Industry leader"},epi:92,esg:88}]},
+  {id:"hyundai-real",name:"현대자동차 (2024 실공시)",label:{kr:"현대자동차 (2024 실공시)",en:"Hyundai Motor (2024)"},sub:{kr:"운송장비 · 2025 지속가능성보고서",en:"Auto · 2025 SR"},
+   industry:"trn",
+   data:{name:"현대자동차 (2024 실공시)",revenue:1752312,scope1:679822,scope2:1417987,energy:950000,waste:380000,recycled:342000,water:12500000,air:0,
+         fuel_eff:12.4,eco_vehicle:28},
+   base:104.2,alpha:0.4,provider:"kcgs",grade:"A",
+   peers:[{name:{kr:"글로벌 완성차 T",en:"Peer T"},epi:74,esg:81},{name:{kr:"글로벌 완성차 V",en:"Peer V"},epi:69,esg:77},{name:{kr:"업종 선도기업",en:"Industry leader"},epi:88,esg:86}]},
+  {id:"posco-real",name:"POSCO (2024 국내 실공시)",label:{kr:"POSCO (2024 국내 실공시)",en:"POSCO (2024 Domestic)"},sub:{kr:"철강업 · 2024 지속가능경영보고서",en:"Steel · 2024 SR"},
+   industry:"steel",
+   data:{name:"POSCO (2024 국내 실공시)",revenue:380000,scope1:69665353,scope2:1399825,energy:8580000,waste:20203736,recycled:19961291,water:72000000,air:240000,
+         byproduct:98.8},
+   base:115.0,alpha:0.4,provider:"kcgs",grade:"B+",
+   peers:[{name:{kr:"글로벌 철강 N",en:"Peer N"},epi:58,esg:76},{name:{kr:"글로벌 철강 A",en:"Peer A"},epi:52,esg:72},{name:{kr:"업종 선도기업",en:"Industry leader"},epi:78,esg:82}]},
   {id:"a-electronics",name:"A전자",label:{kr:"A전자",en:"A-Electronics"},sub:{kr:"전기전자 · 명세서 실시예",en:"Electronics · filing example"},
    industry:"ele",
    data:{name:"A전자",revenue:100000,scope1:4000000,scope2:1000000,energy:1200000,waste:0,recycled:0,water:8000000,air:0,
@@ -4891,7 +4909,10 @@ html[data-theme="dark"] .pro-tag{color:#F0D9A8;background:rgba(217,184,121,.14);
           '<div class="pro-step">' +
             '<div class="pro-step-h"><span class="n">1</span><span id="proStep1Title"></span></div>' +
             '<p id="proStep1Desc"></p>' +
-            '<a class="btn btn-primary" id="proMailInquiry" href="' + esc(mailInquiry()) + '"><span id="proStep1Btn"></span></a>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+              '<a class="btn btn-primary" id="proDirectPay" href="https://litt.ly/djkwon" target="_blank" rel="noopener"><span id="proStepPayBtn"></span></a>' +
+              '<a class="btn" id="proMailInquiry" href="' + esc(mailInquiry()) + '"><span id="proStep1Btn"></span></a>' +
+            '</div>' +
           '</div>' +
           '<div class="pro-step">' +
             '<div class="pro-step-h"><span class="n">2</span><span id="proStep2Title"></span></div>' +
@@ -4919,8 +4940,10 @@ html[data-theme="dark"] .pro-tag{color:#F0D9A8;background:rgba(217,184,121,.14);
 
     m.querySelector("#proMailInquiry").setAttribute("href", mailInquiry());
     m.querySelector("#proMailTrial").setAttribute("href", mailTrial());
-    m.querySelector("#proStep1Title").textContent = tr("정식 진단 리포트 도입 문의", "Enquire about the full report");
-    m.querySelector("#proStep1Btn").textContent = tr("도입 문의 메일 보내기", "Email the enquiry");
+    m.querySelector("#proStep1Title").textContent = tr("정식 9쪽 리포트 즉시 결제 · 도입 문의", "Instant checkout or B2B enquiry");
+    var payBtn = m.querySelector("#proStepPayBtn");
+    if(payBtn) payBtn.textContent = tr("리틀리에서 바로 결제 (49,000원)", "Instant Checkout (KRW 49,000)");
+    m.querySelector("#proStep1Btn").textContent = tr("B2B/B2G 도입 문의 메일", "B2B/B2G Email Enquiry");
     m.querySelector("#proStep2Title").textContent = tr("무료 1회 맞춤 진단", "One free tailored diagnosis");
     m.querySelector("#proStep2Btn").textContent = tr("무료 진단 신청 메일", "Request the free diagnosis");
     var kick = m.querySelector(".pro-modal-kicker");
