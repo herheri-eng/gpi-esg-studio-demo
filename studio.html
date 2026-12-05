@@ -4909,10 +4909,7 @@ html[data-theme="dark"] .pro-tag{color:#F0D9A8;background:rgba(217,184,121,.14);
           '<div class="pro-step">' +
             '<div class="pro-step-h"><span class="n">1</span><span id="proStep1Title"></span></div>' +
             '<p id="proStep1Desc"></p>' +
-            '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-              '<a class="btn btn-primary" id="proDirectPay" href="https://litt.ly/djkwon" target="_blank" rel="noopener"><span id="proStepPayBtn"></span></a>' +
-              '<a class="btn" id="proMailInquiry" href="' + esc(mailInquiry()) + '"><span id="proStep1Btn"></span></a>' +
-            '</div>' +
+            '<a class="btn btn-primary" id="proMailInquiry" href="' + esc(mailInquiry()) + '"><span id="proStep1Btn"></span></a>' +
           '</div>' +
           '<div class="pro-step">' +
             '<div class="pro-step-h"><span class="n">2</span><span id="proStep2Title"></span></div>' +
@@ -4940,10 +4937,8 @@ html[data-theme="dark"] .pro-tag{color:#F0D9A8;background:rgba(217,184,121,.14);
 
     m.querySelector("#proMailInquiry").setAttribute("href", mailInquiry());
     m.querySelector("#proMailTrial").setAttribute("href", mailTrial());
-    m.querySelector("#proStep1Title").textContent = tr("정식 9쪽 리포트 즉시 결제 · 도입 문의", "Instant checkout or B2B enquiry");
-    var payBtn = m.querySelector("#proStepPayBtn");
-    if(payBtn) payBtn.textContent = tr("리틀리에서 바로 결제 (49,000원)", "Instant Checkout (KRW 49,000)");
-    m.querySelector("#proStep1Btn").textContent = tr("B2B/B2G 도입 문의 메일", "B2B/B2G Email Enquiry");
+    m.querySelector("#proStep1Title").textContent = tr("정식 진단 리포트 도입 문의", "Enquire about the full report");
+    m.querySelector("#proStep1Btn").textContent = tr("도입 문의 메일 보내기", "Email the enquiry");
     m.querySelector("#proStep2Title").textContent = tr("무료 1회 맞춤 진단", "One free tailored diagnosis");
     m.querySelector("#proStep2Btn").textContent = tr("무료 진단 신청 메일", "Request the free diagnosis");
     var kick = m.querySelector(".pro-modal-kicker");
